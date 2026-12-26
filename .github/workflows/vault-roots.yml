@@ -11,10 +11,12 @@ name: vault-roots
 #   the pinned copies.
 # On a pull request that changes them, and by hand. A scheduled failure
 # opens an issue per failing check, or comments on the one already open.
-# The daily schedule is paused while voting is paused: nothing uses these
-# roots until it resumes, and the check fails against staging releases
-# newer than the pinned verifier. Whoever resumes voting brings the pinned
-# verifier and the copies up to the supported releases and restores:
+# While voting is paused, rootscheck runs only by hand, and the daily
+# schedule is off for both: nothing uses these roots until voting resumes,
+# and rootscheck fails against staging releases newer than the pinned
+# verifier. Whoever resumes voting brings the pinned verifier and the
+# copies up to the supported releases, then restores both triggers: the
+# schedule below, and rootscheck's pull-request runs (remove its `if:`).
 #   schedule:
 #     - cron: '17 6 * * *'
 
@@ -32,6 +34,8 @@ permissions:
 
 jobs:
   rootscheck:
+    # By hand only while voting is paused (see the top of this file).
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
