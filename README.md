@@ -471,8 +471,9 @@ destination.
     `internal/vaultroots/testdata/verifier_differences.json` lists it,
     keyed by the sha256 of both files, with the reason it is safe: a
     change on either side asks for a new review. Today it lists staging
-    30, 31 and 32's build settings (built with go1.26.10, the service
-    with go1.26.11), and for staging 30 its `votewire/jcs.go`, which
+    30, 31 and 32's build settings (built with go1.26.10, listed while
+    the service built with go1.26.11), and for staging 30 its
+    `votewire/jcs.go`, which
     holds inline the JCS writer the pinned version has in `vms/jcs`, and
     the `vms/jcs/jcs.go` it doesn't have. The service doesn't run the
     pinned proposal validation on its own proposals: it refuses an eligible
