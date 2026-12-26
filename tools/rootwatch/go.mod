@@ -2,7 +2,7 @@ module github.com/vettid/service-vault/tools/rootwatch
 
 go 1.26.0
 
-toolchain go1.26.11
+toolchain go1.26.12
 
 require github.com/sigstore/sigstore-go v1.3.0
 
@@ -15,9 +15,9 @@ require (
 	github.com/sigstore/sigstore v1.10.8 // indirect
 	github.com/theupdateframework/go-tuf/v2 v2.4.2 // indirect
 	github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78 // indirect
-	golang.org/x/crypto v0.54.0 // indirect
-	golang.org/x/sys v0.47.0 // indirect
-	golang.org/x/term v0.45.0 // indirect
+	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/term v0.48.0 // indirect
 	google.golang.org/genproto/googleapis/api v0.0.0-20260526163538-3dc84a4a5aaa // indirect
 	google.golang.org/protobuf v1.36.11 // indirect
 )

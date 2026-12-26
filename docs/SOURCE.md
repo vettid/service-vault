@@ -23,7 +23,7 @@ Ordinary releases chosen in the PR that adds them, with their licence checked fo
 
 | Module | Version | Licence | Used by |
 |---|---|---|---|
-| `filippo.io/edwards25519` | `v1.1.0` | BSD-3-Clause | `vote` (BALLOT-PROTOCOL §2's canonical-encoding and small-order checks, which `crypto/ed25519` doesn't make) |
+| `filippo.io/edwards25519` | `v1.1.1` | BSD-3-Clause | `vote` (BALLOT-PROTOCOL §2's canonical-encoding and small-order checks, which `crypto/ed25519` doesn't make) |
 | `github.com/aws/aws-sdk-go-v2` | `v1.48.0` | Apache-2.0 | the AWS clients' shared types (`cmd/service-vault`, `cmd/svctl`, `internal/keystore`, `internal/publish`, `internal/store`) |
 | `github.com/aws/aws-sdk-go-v2/config` | `v1.33.12` | Apache-2.0 | loading AWS credentials and region (`cmd/service-vault`, `cmd/svctl`, `integration`) |
 | `github.com/aws/aws-sdk-go-v2/credentials` | `v1.20.12` | Apache-2.0 | `integration` only (static LocalStack credentials) |

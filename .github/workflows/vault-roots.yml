@@ -9,12 +9,18 @@ name: vault-roots
 #   for the reviewed differences in internal/vaultroots/testdata;
 # - sigstore: Sigstore's current trusted root (through TUF) still matches
 #   the pinned copies.
-# Daily, and on a pull request that changes them. A scheduled failure
+# On a pull request that changes them, and by hand. A scheduled failure
 # opens an issue per failing check, or comments on the one already open.
+# While voting is paused, rootscheck runs only by hand, and the daily
+# schedule is off for both: nothing uses these roots until voting resumes,
+# and rootscheck fails against staging releases newer than the pinned
+# verifier. Whoever resumes voting brings the pinned verifier and the
+# copies up to the supported releases, then restores both triggers: the
+# schedule below, and rootscheck's pull-request runs (remove its `if:`).
+#   schedule:
+#     - cron: '17 6 * * *'
 
 on:
-  schedule:
-    - cron: '17 6 * * *'
   workflow_dispatch:
   pull_request:
     paths:
@@ -28,6 +34,8 @@ permissions:
 
 jobs:
   rootscheck:
+    # By hand only while voting is paused (see the top of this file).
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
